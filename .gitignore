@@ -47,3 +47,4 @@ target/
 # Google credentials
 src/main/resources/credentials.json
 src/main/resources/careerpilot-sheets-c4624e233bec.json
+src/main/resources/*.json
