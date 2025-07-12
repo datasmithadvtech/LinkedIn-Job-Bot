@@ -18,15 +18,10 @@ public class WebDriverManager {
 
     public WebDriver getDriver() {
         if (driver == null) {
-            System.setProperty("webdriver.chrome.driver", "/usr/local/bin/chromedriver"); // Or the correct path to your chromedriver
-
             ChromeOptions options = new ChromeOptions();
-            options.addArguments("--start-maximized"); // Maximize browser window
-            // options.addArguments("--headless"); // Uncomment for headless mode (no browser UI)
-            // options.addArguments("--disable-gpu"); // Required for headless on some systems
-            // options.addArguments("--no-sandbox"); // Required for headless in some environments
+            options.addArguments("--start-maximized");
 
-            driver = new ChromeDriver(options);
+            driver = new ChromeDriver(options);   // Selenium Manager downloads/updates chromedriver
             wait = new WebDriverWait(driver, DEFAULT_TIMEOUT);
             System.out.println("✔ Browser opened and WebDriver initialized.");
         }
