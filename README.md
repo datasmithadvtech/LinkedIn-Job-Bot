@@ -6,7 +6,23 @@ A Java and Selenium application that signs in to LinkedIn, searches using one or
 
 - Java 21
 - Maven
-- Chrome installed
+- Google Chrome Canary installed (the default executable path below is for macOS)
+
+## Use Chrome Canary
+
+The Selenium driver launches Chrome Canary by default at:
+
+~~~text
+/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary
+~~~
+
+If Canary is installed elsewhere, set the Java system property `linkedin.chrome.binary` to its executable path. In IntelliJ IDEA, open **Run | Edit Configurations**, select the application configuration, add this under **VM options**, and replace the path if needed:
+
+~~~text
+-Dlinkedin.chrome.binary="/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary"
+~~~
+
+Selenium Manager continues to resolve a compatible ChromeDriver for the selected Canary version.
 
 ## Configure credentials and filters
 
