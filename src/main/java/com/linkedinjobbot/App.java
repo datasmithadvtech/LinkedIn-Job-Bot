@@ -12,16 +12,12 @@ public class App {
         WebDriverManager webDriverManager = null;
 
         try {
-            LinkedInConfig credentials = LinkedInConfig.load();
-            List<FilterData> filtersList = GoogleSheetsService.readFiltersFromSheet();
-            if (filtersList.isEmpty()) {
-                System.out.println("No filters found to process.");
-                return;
-            }
+            LinkedInConfig config = LinkedInConfig.load();
+            List<FilterData> filtersList = config.filters();
 
             webDriverManager = new WebDriverManager();
             LinkedInAuthenticator authenticator = new LinkedInAuthenticator(webDriverManager);
-            authenticator.login(credentials.email(), credentials.password());
+            authenticator.login(config.email(), config.password());
 
             for (FilterData filter : filtersList) {
                 System.out.println("🔍 Searching Start for " + filter.getKeyword() + " at " + filter.getLocation());
