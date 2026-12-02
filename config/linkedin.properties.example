@@ -1,0 +1,3 @@
+# Copy this file to linkedin.properties and replace both values with your LinkedIn credentials.
+linkedin.email=YOUR_LINKEDIN_EMAIL
+linkedin.password=YOUR_LINKEDIN_PASSWORD
