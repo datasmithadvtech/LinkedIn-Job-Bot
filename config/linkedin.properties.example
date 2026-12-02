@@ -1,3 +1,20 @@
-# Copy this file to linkedin.properties and replace both values with your LinkedIn credentials.
+# Copy to linkedin.properties and replace the placeholder credentials and filter values.
 linkedin.email=YOUR_LINKEDIN_EMAIL
 linkedin.password=YOUR_LINKEDIN_PASSWORD
+
+# Add one block per search. Keyword and location are required.
+# experienceLevel, jobType, companyName, and remoteType are optional; blank means no filter.
+filter.1.keyword=YOUR_KEYWORD_1
+filter.1.location=YOUR_LOCATION_1
+filter.1.experienceLevel=
+filter.1.jobType=
+filter.1.companyName=
+filter.1.remoteType=
+
+# Add additional searches by increasing the number.
+# filter.2.keyword=YOUR_KEYWORD_2
+# filter.2.location=YOUR_LOCATION_2
+# filter.2.experienceLevel=
+# filter.2.jobType=
+# filter.2.companyName=
+# filter.2.remoteType=
