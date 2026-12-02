@@ -4,33 +4,39 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import java.time.Duration;
 
 public class WebDriverManager {
 
+    private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(30);
+    private static final String DEFAULT_CHROME_CANARY_BINARY =
+            "/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary";
+    private static final String CHROME_BINARY_PROPERTY = "linkedin.chrome.binary";
+
     private WebDriver driver;
     private WebDriverWait wait;
-    private static final Duration DEFAULT_TIMEOUT = Duration.ofSeconds(30);
-
-    public WebDriverManager() {
-        // Constructor is empty as driver is initialized on demand
-    }
 
     public WebDriver getDriver() {
         if (driver == null) {
             ChromeOptions options = new ChromeOptions();
             options.addArguments("--start-maximized");
 
-            driver = new ChromeDriver(options);   // Selenium Manager downloads/updates chromedriver
+            String chromeBinary = System.getProperty(
+                    CHROME_BINARY_PROPERTY,
+                    DEFAULT_CHROME_CANARY_BINARY
+            );
+            options.setBinary(chromeBinary);
+
+            driver = new ChromeDriver(options);
             wait = new WebDriverWait(driver, DEFAULT_TIMEOUT);
-            System.out.println("✔ Browser opened and WebDriver initialized.");
+            System.out.println("Chrome Canary opened and WebDriver initialized.");
         }
         return driver;
     }
 
     public WebDriverWait getWait() {
         if (wait == null) {
-            // Ensure driver is initialized first if wait is requested before driver
             getDriver();
         }
         return wait;
@@ -40,8 +46,8 @@ public class WebDriverManager {
         if (driver != null) {
             driver.quit();
             driver = null;
-            wait = null; // Clear wait object as well
-            System.out.println("✔ Browser closed.");
+            wait = null;
+            System.out.println("Browser closed.");
         }
     }
 }
