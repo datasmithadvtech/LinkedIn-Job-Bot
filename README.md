@@ -1,31 +1,45 @@
 # LinkedIn Job Bot 🤖
 
-A Java and Selenium application that reads job search filters from Google Sheets, signs in to LinkedIn, and exports job descriptions to CSV.
+A Java and Selenium application that signs in to LinkedIn, searches using one or more locally configured filters, and saves extracted job descriptions to CSV.
 
 ## Prerequisites
 
 - Java 21
 - Maven
-- A Google Service Account with read access to the configured Google Sheet
-- The Google Service Account JSON file at src/main/resources/careerpilot-sheets-c4624e233bec.json (this file is git-ignored)
 - Chrome installed
 
-## Configure LinkedIn credentials
+## Configure credentials and filters
 
-1. From the repository root, copy the example file:
+From the repository root, copy the example configuration:
 
 ~~~bash
 cp config/linkedin.properties.example config/linkedin.properties
 ~~~
 
-2. Edit config/linkedin.properties and set your LinkedIn email and password:
+Edit config/linkedin.properties. Set your LinkedIn email and password, then add one numbered filter block for each search. Keyword and location are required; experienceLevel, jobType, companyName, and remoteType are optional.
 
 ~~~properties
 linkedin.email=your-email@example.com
 linkedin.password=your-password
+
+filter.1.keyword=Java Developer
+filter.1.location=Ontario, Canada
+filter.1.experienceLevel=
+filter.1.jobType=
+filter.1.companyName=
+filter.1.remoteType=
+
+filter.2.keyword=Software Architect
+filter.2.location=Ontario, Canada
+filter.2.experienceLevel=
+filter.2.jobType=
+filter.2.companyName=
+filter.2.remoteType=
 ~~~
 
-The application loads these settings at startup. The local config/linkedin.properties file is listed in .gitignore and must never be committed or shared. Do not put LinkedIn credentials in the Google Sheet. The example file contains placeholders only.
+Add more searches as filter.3, filter.4, and so on. The app loads every numbered filter from the config file in numeric order; it no longer reads the search filters from Google Sheets.
+
+The local config/linkedin.properties file is listed in .gitignore. Keep it private and never commit or share it. The example file contains placeholders only.
 
 ## Build and run
 
@@ -36,8 +50,4 @@ mvn clean install
 mvn exec:java -Dexec.mainClass="com.linkedinjobbot.App"
 ~~~
 
-The application uses the search filters from Google Sheets and saves extracted job descriptions to job_descriptions.csv.
-
-## Security
-
-Keep both the Google Service Account JSON and config/linkedin.properties private. The repository ignores these local credential files; verify they are ignored before committing changes.
+The application saves extracted job descriptions to job_descriptions.csv.
